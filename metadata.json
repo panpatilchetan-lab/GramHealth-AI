@@ -1,0 +1,6 @@
+{
+  "name": "GramHealth AI",
+  "description": "Autonomous Rural Healthcare Intelligence Platform for frontline ASHA workers, ANMs, and rural Primary Health Centres.",
+  "requestFramePermissions": ["camera", "microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
