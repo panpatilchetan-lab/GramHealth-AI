@@ -200,7 +200,7 @@ export default function App() {
       
       <AnimatePresence mode="wait">
         {/* 1. VISITOR / LANDING SCREEN */}
-        {!isLoggedIn && (
+        {!isLoggedIn && activeTab !== "auth" && (
           <motion.div 
             key="landing"
             initial={{ opacity: 0 }}
