@@ -42,7 +42,7 @@ function getGeminiClient(): GoogleGenAI {
 // CLINICAL MOCK DATABASE (Saves state during session)
 // =========================================================================
 
-let patientsList = [
+let patientsList: any[] = [
   {
     id: "pat-1",
     name: "Lakshmi Bai",
@@ -154,7 +154,7 @@ let patientsList = [
   }
 ];
 
-let recordsList = [
+let recordsList: any[] = [
   {
     id: "rec-1",
     patientId: "pat-1",
@@ -281,11 +281,11 @@ app.post("/api/auth/login", (req, res) => {
   const { email } = req.body;
   
   // Assign preset roles based on common usernames or defaults
-  let user = {
+  let user: any = {
     id: "u-1",
     name: "Rani Shinde",
     email: email || "asha@gramhealth.ai",
-    role: "ASHA Worker" as const,
+    role: "ASHA Worker",
     village: "Pipri",
     facility: "Pipri Sub-Centre",
     phone: "+91 88888 77777"
@@ -296,7 +296,7 @@ app.post("/api/auth/login", (req, res) => {
       id: "u-2",
       name: "Dr. Alok Sen",
       email,
-      role: "Doctor" as const,
+      role: "Doctor",
       village: "Ramtek",
       facility: "Pipri Primary Health Centre (PHC)",
       phone: "+91 98234 56789"
@@ -306,7 +306,7 @@ app.post("/api/auth/login", (req, res) => {
       id: "u-3",
       name: "Chetna Deshpande",
       email,
-      role: "District Officer" as const,
+      role: "District Officer",
       village: "Ramtek",
       facility: "District Health HQ",
       phone: "+91 94220 54123"
@@ -316,7 +316,7 @@ app.post("/api/auth/login", (req, res) => {
       id: "pat-1",
       name: "Lakshmi Bai",
       email,
-      role: "Patient" as const,
+      role: "Patient",
       village: "Pipri",
       facility: "Home Monitoring",
       phone: "+91 91234 56781"
@@ -326,7 +326,7 @@ app.post("/api/auth/login", (req, res) => {
       id: "u-4",
       name: "Sunita Deshmukh",
       email,
-      role: "ANM" as const,
+      role: "ANM",
       village: "Khadri",
       facility: "Ramtek CHC",
       phone: "+91 91234 56782"
@@ -361,6 +361,7 @@ app.post("/api/patients", (req, res) => {
     age: Number(patientData.age) || 30,
     gender: patientData.gender || "Female",
     village: patientData.village || "Pipri",
+    photo: patientData.photo || "https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=100&auto=format&fit=crop&q=80",
     familyDetails: patientData.familyDetails || [],
     medicalHistory: patientData.medicalHistory || [],
     currentMedicines: patientData.currentMedicines || [],
